@@ -24,6 +24,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/games.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +45,10 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" class="nav" hidden>
         <a href="#play">Play</a>
+        <a href="#pawikan">Pawikan Watch</a>
+        <a href="#mystery">Mystery</a>
+        <a href="#reforest-game">Reforest game</a>
+        <a href="#living-light">Living Light</a>
         <a href="#residencies">Residencies</a>
         <a href="#moves">First 3 moves</a>
         <a href="#map">Map</a>
@@ -79,13 +84,25 @@
           <p class="eyebrow">Taralaro · let's play</p>
           <h2>Play with the sea</h2>
           <p>
-            Game and citizen-science concepts drawn from the die-off notes, the regeneration grades and
-            the partner pitches. Open a card to read the idea. Four of them have a small playable sketch.
-            These are studio prototypes, not official reporting tools.
+            Four playable Palaruan games use the site's real notes. They are practice toys, not official
+            reporting tools. A real stranding still goes to DENR, the local government or the Philippine
+            Coast Guard.
           </p>
         </header>
-        <div class="play-grid" id="play-grid"></div>
-        <div class="play-stage" id="play-stage" hidden></div>
+        <div class="game-launch" id="play-grid"></div>
+      </section>
+
+      <section class="panel" id="pawikan">
+        <div id="pawikan-root"></div>
+      </section>
+      <section class="panel" id="mystery">
+        <div id="mystery-root"></div>
+      </section>
+      <section class="panel" id="reforest-game">
+        <div id="reforest-root"></div>
+      </section>
+      <section class="panel" id="living-light">
+        <div id="light-root"></div>
       </section>
 
       <section class="panel" id="residencies">

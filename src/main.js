@@ -1,5 +1,9 @@
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { mountPawikan } from "./games/pawikan.js";
+import { mountMystery } from "./games/mystery.js";
+import { mountReforest } from "./games/reforest.js";
+import { mountLight } from "./games/light.js";
 import {
   THEMES,
   partners,
@@ -91,8 +95,8 @@ function startSky() {
 
 function renderHero() {
   $("#hero-stats").innerHTML = [
-    ["8", "play concepts"],
-    ["4", "playable sketches"],
+    ["4", "playable games"],
+    ["Palaruan", "playground studio"],
     ["38", "partner institutes"],
     ["13", "ocean agencies"],
   ]
@@ -237,6 +241,7 @@ function renderPartners() {
 }
 
 function openDrawer(card) {
+  if (!card) return;
   const drawer = $("#drawer");
   const backdrop = $("#drawer-backdrop");
   $("#drawer-body").innerHTML = `
@@ -471,15 +476,23 @@ function renderResidencies() {
   $("#residency-unconfirmed").textContent = residencySlot.unconfirmed;
 }
 
+const gameLinks = {
+  "strand-reporter": "#pawikan",
+  "guess-cause": "#mystery",
+  "reef-sandbox": "#reforest-game",
+  "living-light": "#living-light",
+};
+
 function renderPlay() {
   $("#play-grid").innerHTML = playConcepts
+    .filter((item) => gameLinks[item.id])
     .map(
-      (item) => `<button type="button" class="play-card" data-play="${item.id}">
+      (item) => `<a class="play-card" href="${gameLinks[item.id]}">
         <p class="eyebrow">${escapeHtml(item.kind)}</p>
-        <h3>${escapeHtml(item.title)}</h3>
+        <h3>${escapeHtml(item.title === "Pawikan reporter" ? "Pawikan Watch" : item.title === "Guess the cause" ? "Mystery of the Sibuyan Sea" : item.title === "Reef regeneration sandbox" ? "Reforest the Sea" : item.title)}</h3>
         <p>${escapeHtml(item.blurb)}</p>
-        <span class="tag">${item.playable ? "Playable sketch" : "Concept card"}</span>
-      </button>`
+        <span class="tag">Play now</span>
+      </a>`
     )
     .join("");
 }
@@ -652,8 +665,6 @@ function bindUi() {
       flyToView();
       $("#map-card").hidden = true;
     }
-    const playBtn = e.target.closest("[data-play]");
-    if (playBtn) openPlay(playBtn.dataset.play);
     const layerBtn = e.target.closest("[data-layer]");
     if (layerBtn) {
       const key = layerBtn.dataset.layer;
@@ -677,6 +688,10 @@ function bindUi() {
 startSky();
 renderHero();
 renderPlay();
+mountPawikan($("#pawikan-root"));
+mountMystery($("#mystery-root"));
+mountReforest($("#reforest-root"));
+mountLight($("#light-root"));
 renderResidencies();
 renderMoves();
 renderDates();

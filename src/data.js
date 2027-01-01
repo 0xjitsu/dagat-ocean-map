@@ -767,7 +767,7 @@ export const firstMoves = [
 export const playConcepts = [
   {
     id: "strand-reporter",
-    title: "Pawikan reporter",
+    title: "Pawikan Watch",
     kind: "Citizen science as play",
     blurb: "A practice game for the official advice: photograph a stranding from a distance, note place, date and time, and send the report onward. It does not replace DENR, the local government or the Philippine Coast Guard.",
     drawnFrom: "Die-off official advice and NOAA Fisheries stranding-network pitch.",
@@ -775,7 +775,7 @@ export const playConcepts = [
   },
   {
     id: "guess-cause",
-    title: "Guess the cause",
+    title: "Mystery of the Sibuyan Sea",
     kind: "Hypothesis game",
     blurb: "Play the evidence board. Each explanation has notes for, notes against, and what is still unknown. The cause of the December 2026 deaths remains unconfirmed.",
     drawnFrom: "Die-off hypothesis board.",
@@ -783,7 +783,7 @@ export const playConcepts = [
   },
   {
     id: "reef-sandbox",
-    title: "Reef regeneration sandbox",
+    title: "Reforest the Sea",
     kind: "Restoration play",
     blurb: "Try the proven methods first: seagrass, mangroves, larval seeding, coral gardening, seaweed, giant clams and community marine protected areas. Frontier tools stay labelled by grade.",
     drawnFrom: "Reforest the sea evidence grades.",
@@ -791,7 +791,7 @@ export const playConcepts = [
   },
   {
     id: "living-light",
-    title: "Living Light reef",
+    title: "Living Light",
     kind: "Art-science toy",
     blurb: "A light garden showing how blue and green light guide larvae. Coral-fluorescence imagery from restored sites such as Hundred Islands is the longer observatory idea. Partner named in the notes: UP MSI Bolinao Marine Laboratory.",
     drawnFrom: "Where Berna fits, idea 1, and biophotonics notes.",

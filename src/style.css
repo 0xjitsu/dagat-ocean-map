@@ -180,9 +180,11 @@ h3 { font-size: 1.25rem; margin-top: 28px; }
   border-radius: 999px;
   text-decoration: none;
   border: 1px solid transparent;
+  background: transparent;
+  color: var(--cream);
 }
 .btn-coral { background: var(--coral); color: #2a1208; font-weight: 700; }
-.btn-ghost { border-color: var(--line); color: var(--cream); }
+.btn-ghost { border-color: var(--line); color: var(--cream); background: rgba(7, 20, 40, 0.55); }
 .hero-stats {
   list-style: none;
   padding: 0;
