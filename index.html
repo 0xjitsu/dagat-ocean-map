@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071428" />
+    <meta
+      name="description"
+      content="Dagat is an open play studio for the sea: games and citizen science that turn ocean research into everyday play, with Philippine partners, the December 2026 die-off, and regeneration science."
+    />
+    <title>Dagat · Open play studio for the sea</title>
+    <meta property="og:title" content="Dagat" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@350;450;560;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sky" aria-hidden="true">
+      <canvas id="stars"></canvas>
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <strong>Dagat</strong>
+          <em>open play studio · sea</em>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" hidden>
+        <a href="#play">Play</a>
+        <a href="#residencies">Residencies</a>
+        <a href="#moves">First 3 moves</a>
+        <a href="#map">Map</a>
+        <a href="#partners">Partners</a>
+        <a href="#dieoff">Die-off</a>
+        <a href="#regen">Reforest the sea</a>
+        <a href="#dates">Dates</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <p class="eyebrow">Open play studio · Manila · taralaro, let's play</p>
+        <h1>Taralaro.<br />Play the sea into view.</h1>
+        <p class="lede">
+          Dagat is an open play studio: a playground for science. Berna is a Manila-based creative
+          technologist who makes games that turn complex ocean science into interactive, everyday play,
+          and citizen science as play. Austronesian wayfinding, boat-building and reef knowledge are
+          science: observation, testing and memory across generations. Partnerships start with art-science
+          residencies and games, as equals, with communities keeping ownership of their knowledge.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-coral" href="#play">Play with the sea</a>
+          <a class="btn btn-ghost" href="#residencies">Art-science residencies</a>
+        </div>
+        <ul class="hero-stats" id="hero-stats"></ul>
+      </section>
+
+      <section class="panel" id="play">
+        <header class="section-head">
+          <p class="eyebrow">Taralaro · let's play</p>
+          <h2>Play with the sea</h2>
+          <p>
+            Game and citizen-science concepts drawn from the die-off notes, the regeneration grades and
+            the partner pitches. Open a card to read the idea. Four of them have a small playable sketch.
+            These are studio prototypes, not official reporting tools.
+          </p>
+        </header>
+        <div class="play-grid" id="play-grid"></div>
+        <div class="play-stage" id="play-stage" hidden></div>
+      </section>
+
+      <section class="panel" id="residencies">
+        <header class="section-head">
+          <p class="eyebrow">Open calls · Singapore time</p>
+          <h2>Art-science residencies</h2>
+          <p id="residency-note"></p>
+        </header>
+        <h3>Top 5 picks</h3>
+        <div class="residency-grid" id="residency-top"></div>
+        <div id="residency-groups"></div>
+        <div class="callout" id="residency-unconfirmed"></div>
+      </section>
+
+      <section class="panel" id="moves">
+        <header class="section-head">
+          <p class="eyebrow">Start close to home</p>
+          <h2>First 3 moves</h2>
+          <p>
+            Start with play close to home, where the balangay heritage lives, then use the University of
+            the Philippines Marine Science Institute (UP MSI) as the door to reef residencies and games.
+            RTI International, the independent non-profit already working with Berna on the Luzon weather
+            graph neural network (GNN), can later support community weather toys.
+          </p>
+        </header>
+        <ol class="moves" id="moves-list"></ol>
+      </section>
+
+      <section class="panel" id="map">
+        <header class="section-head">
+          <p class="eyebrow">Philippine seas, then the world</p>
+          <h2>Interactive map</h2>
+          <p>
+            The Philippines view shows die-off incidents and Philippine partner sites. Switch to the world
+            view to open the global institutes. Tap a marker for the source-backed note.
+          </p>
+        </header>
+        <div class="map-toolbar" role="toolbar" aria-label="Map views and layers">
+          <div class="seg" role="group" aria-label="Map view">
+            <button type="button" class="seg-btn is-on" data-view="ph">Philippines</button>
+            <button type="button" class="seg-btn" data-view="world">World</button>
+          </div>
+          <div class="layer-toggles" id="layer-toggles"></div>
+        </div>
+        <div class="map-shell">
+          <div id="map-canvas" role="application" aria-label="Map of partners and die-off sites"></div>
+          <aside class="map-card" id="map-card" hidden></aside>
+        </div>
+        <p class="map-legend" id="map-legend"></p>
+      </section>
+
+      <section class="panel" id="partners">
+        <header class="section-head">
+          <p class="eyebrow">38 institutes and 13 agencies</p>
+          <h2>Partners and agencies</h2>
+          <p>
+            Filter by theme, search by name or pitch, then open a card for status, contact route, open
+            calls and a pitch angle. Pitches lead with art-science residencies and games. Government
+            bodies sit in their own theme: most useful routes are open data, free alert services and
+            endorsed programmes.
+          </p>
+        </header>
+        <div class="partner-tools">
+          <label class="search">
+            <span class="sr">Search partners</span>
+            <input id="partner-search" type="search" placeholder="Search name, place, pitch…" autocomplete="off" />
+          </label>
+          <div class="filters" id="theme-filters" role="tablist" aria-label="Theme filters"></div>
+        </div>
+        <p class="result-count" id="result-count"></p>
+        <div class="theme-bars" id="theme-bars" aria-hidden="true"></div>
+        <div class="card-grid" id="partner-grid"></div>
+      </section>
+
+      <section class="panel" id="dieoff">
+        <header class="section-head">
+          <p class="eyebrow">Late November 2026 to 1 January 2027</p>
+          <h2>What is happening on Philippine shores?</h2>
+          <p>The cause is still unconfirmed. This explainer stays with what officials and labs have actually reported.</p>
+        </header>
+        <div class="callout" id="dieoff-stand"></div>
+        <div class="timeline" id="dieoff-timeline"></div>
+        <p class="note" id="dieoff-caveat"></p>
+        <h3>What officials have said</h3>
+        <ul class="plain-list" id="officials"></ul>
+        <h3>Sea temperature</h3>
+        <div id="sea-temp"></div>
+        <h3>Hypothesis board</h3>
+        <p class="note">Each card keeps evidence for, evidence against, and what is still unknown. None of these is a confirmed cause.</p>
+        <div class="hypo-grid" id="hypo-board"></div>
+        <h3>How Berna can help</h3>
+        <ol class="moves compact" id="help-list"></ol>
+      </section>
+
+      <section class="panel" id="regen">
+        <header class="section-head">
+          <p class="eyebrow">Proven · Promising · Speculative</p>
+          <h2>Reforest the sea</h2>
+          <p id="regen-framing"></p>
+        </header>
+        <div class="grade-legend">
+          <p><strong>Proven</strong> means shown in the field and repeatable.</p>
+          <p><strong>Promising</strong> means real results, but lab-scale, early or contested.</p>
+          <p><strong>Speculative</strong> means no restoration evidence yet.</p>
+        </div>
+        <div class="filters" id="grade-filters" role="tablist" aria-label="Evidence grades"></div>
+        <div class="regen-grid" id="regen-grid"></div>
+        <h3>Where Berna fits</h3>
+        <div class="idea-grid" id="idea-grid"></div>
+      </section>
+
+      <section class="panel" id="dates">
+        <header class="section-head">
+          <p class="eyebrow">Status as of 1 January 2027</p>
+          <h2>Dates to watch</h2>
+          <p>Times are Singapore time (SGT) unless marked. Residency deadlines sit on this same timeline.</p>
+        </header>
+        <ol class="date-line" id="date-line"></ol>
+      </section>
+
+      <section class="panel" id="sources">
+        <header class="section-head">
+          <p class="eyebrow">Every link from the research notes</p>
+          <h2>Sources</h2>
+        </header>
+        <div class="source-grid" id="source-grid"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Dagat · open play studio. Studio name still to be chosen. Built for Berna, a Manila-based creative technologist from Austronesian maritime heritage.</p>
+      <p>Facts stay with the cited sources. Play sketches are studio prototypes. Map pins use published headquarters or incident places for orientation.</p>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="drawer-close" type="button" id="drawer-close">Close</button>
+      <div id="drawer-body"></div>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
