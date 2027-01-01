@@ -500,7 +500,7 @@ function openPlay(id) {
     <h3>${escapeHtml(concept.title)}</h3>
     <p class="note">${escapeHtml(concept.blurb)}</p>
     <p class="note">Drawn from: ${escapeHtml(concept.drawnFrom)}</p>
-    ${concept.playable ? sketches[id]() : "<p>This card is a concept for the open play studio. A fuller toy can come later.</p>"}
+    ${concept.playable ? sketches[id]() : "<p>This card is a concept for Palaruan. A fuller toy can come later.</p>"}
   `;
   stage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
   bindSketch(id);

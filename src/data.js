@@ -855,7 +855,7 @@ export const residencySlot = {
     {
       who: "Prince Claus Fund Seed Award",
       when: "12 Jan 2027, midnight SGT, or earlier if it fills",
-      pitch: "Flexible money to prototype a taralaro open-play studio and preserve maritime memory. €5,000. Emerging artists (1–5 years) from and working in eligible countries, including the Philippines. May close earlier after 2,000 applications.",
+      pitch: "Flexible money to prototype Palaruan, a taralaro playground, and preserve maritime memory. €5,000. Emerging artists (1–5 years) from and working in eligible countries, including the Philippines. May close earlier after 2,000 applications.",
       href: "https://princeclausfund.nl/awards-and-programmes/seed-award/2027-call-for-applications",
     },
     {

@@ -169,6 +169,7 @@ h1 { font-size: clamp(2.2rem, 9vw, 4.4rem); }
 h2 { font-size: clamp(1.7rem, 5vw, 2.5rem); }
 h3 { font-size: 1.25rem; margin-top: 28px; }
 .lede, .section-head p, .note { color: var(--muted); max-width: 68ch; }
+.gloss { color: var(--bio); margin: 0 0 12px; max-width: 68ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
 .btn {
   display: inline-flex;

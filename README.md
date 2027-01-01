@@ -1,6 +1,6 @@
 # Dagat
 
-Dagat (Tagalog for sea) is an open play studio for Berna: games and citizen science that turn ocean research into everyday play, plus partners, the December 2026 Philippine marine die-off, and regeneration science. The studio name is still to be chosen.
+Dagat (Tagalog for sea) is Dagat by Palaruan, an open play studio. Palaruan, playground: science as everyday play (taralaro). It gathers games and citizen science for Berna, plus partners, the December 2026 Philippine marine die-off, and regeneration science.
 
 ## Run locally
 
