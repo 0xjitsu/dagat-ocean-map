@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071426" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Dagat Regrowth · Palaruan Ocean Playground</title>
+    <meta
+      name="description"
+      content="Costa Rica grew its forest back — now reverse it into Philippine seas. Interactive underwater tile simulation grounded in Apo Island MPA spillover, Primavera mangrove survival, Allen Coral Atlas, and NOAA Coral Reef Watch bleaching alerts."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dagat Regrowth · Palaruan" />
+    <meta
+      property="og:description"
+      content="Reverse Costa Rica's forest turnaround into Philippine reefs, mangroves, and seagrass. Real open ocean data, lagged spillover, bleaching shocks, and citizen science."
+    />
+    <meta property="og:image" content="https://dagat-ocean-map.vercel.app/og-regrowth.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dagat Regrowth · Palaruan" />
+    <meta name="twitter:image" content="https://dagat-ocean-map.vercel.app/og-regrowth.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/regrowth.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="brand-title" href="./index.html">Dagat · Regrowth</a>
+        <span class="brand-sub">by Palaruan · taralaro</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-citizen" class="btn btn-coral" type="button">Log a real observation</button>
+        <button id="btn-sound" class="btn" type="button">Sound off</button>
+        <button id="theme-toggle" class="btn" type="button">Sunlit light mode</button>
+        <a class="btn" href="./index.html">← Back to Dagat map</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Palaruan · Open Ocean Play &amp; Citizen Science</p>
+          <h1>Grow a Philippine sea back, tile by tile.</h1>
+          <p class="hero-lead">
+            Costa Rica paid landowners via a 3.5% fuel tax to let forests return. Here we reverse that
+            playbook into a Philippine bay: Apo Island-style no-take sanctuaries, right-species mangroves,
+            and fisher stewardship pay — tested against real NOAA bleaching heatwaves.
+          </p>
+        </div>
+
+        <div class="hero-counter" aria-live="polite">
+          <div>
+            <span class="kpi-label">Living Sea Cover</span>
+            <span class="kpi-value" id="kpi-cover">26.0%</span>
+            <span class="kpi-sub" id="kpi-cover-sub">Coral · Mangrove · Seagrass</span>
+          </div>
+          <div>
+            <span class="kpi-label">Timeline &amp; Heat</span>
+            <span class="kpi-value" id="kpi-year">Year 0 / 30</span>
+            <span class="kpi-sub" id="kpi-dhw">NOAA DHW 0.8 °C-wks</span>
+          </div>
+          <div>
+            <span class="kpi-label">Fish Biomass</span>
+            <span class="kpi-value" id="kpi-biomass">27 / 24</span>
+            <span class="kpi-sub" id="kpi-biomass-sub">t/km² (MPA vs fished)</span>
+          </div>
+          <div>
+            <span class="kpi-label">Fisher Income Index</span>
+            <span class="kpi-value" id="kpi-income">100</span>
+            <span class="kpi-sub" id="kpi-income-sub">Baseline 100 · Levy &amp; catch</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-grid">
+        <div class="panel">
+          <div class="canvas-header">
+            <div class="zone-legend">
+              <span class="swatch-item"><i class="swatch" style="background:var(--mangrove)"></i>Mangrove</span>
+              <span class="swatch-item"><i class="swatch" style="background:var(--seagrass)"></i>Seagrass</span>
+              <span class="swatch-item"><i class="swatch" style="background:var(--coral)"></i>Living Coral</span>
+              <span class="swatch-item"><i class="swatch" style="background:var(--mpa)"></i>No-Take MPA</span>
+              <span class="swatch-item"><i class="swatch" style="background:#efe9dc;border:1px solid var(--border)"></i>Bleached</span>
+            </div>
+          </div>
+
+          <div class="world-wrap">
+            <canvas id="regrowth-canvas" aria-label="Interactive Philippine coastal regrowth tile world"></canvas>
+          </div>
+
+          <div class="tile-bar" id="tile-bar"></div>
+
+          <div class="transport">
+            <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+            <button id="btn-step" class="btn" type="button">+1 Year</button>
+            <button id="btn-run30" class="btn" type="button">Run 30 Years</button>
+            <button id="btn-shock" class="btn btn-amber" type="button">Trigger DHW 9.6 Shock</button>
+            <button id="btn-reset" class="btn" type="button">Reset</button>
+          </div>
+
+          <div class="chart-section">
+            <div class="control-head" style="margin-bottom:6px;">
+              <span>30-Year Regrowth Trajectory (Living Cover %, Coral %, Mangrove %)</span>
+              <span style="font-size:0.76rem;color:var(--text-muted);">Red dashed = NOAA Alert Level 2</span>
+            </div>
+            <div class="chart-legend">
+              <span class="swatch-item"><i class="swatch" style="background:var(--mpa)"></i>Total Living Cover %</span>
+              <span class="swatch-item"><i class="swatch" style="background:var(--coral)"></i>Hard Coral %</span>
+              <span class="swatch-item"><i class="swatch" style="background:var(--mangrove)"></i>Mangrove %</span>
+            </div>
+            <svg id="regrowth-chart" class="chart-svg" viewBox="0 0 720 185" role="img" aria-label="30-year marine regrowth chart"></svg>
+          </div>
+        </div>
+
+        <aside class="panel controls-stack">
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px;">Compare 30-Year Strategies</p>
+            <div class="preset-row">
+              <button class="btn preset-btn" data-preset="bau" type="button">Business as Usual</button>
+              <button class="btn preset-btn" data-preset="wrongzone" type="button">Wrong-Zone Planting</button>
+              <button class="btn preset-btn" data-preset="turnaround" type="button">Costa Rica Sea</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <label for="slider-mpa">No-Take MPA Sanctuary</label>
+              <strong id="val-mpa">20%</strong>
+            </div>
+            <input id="slider-mpa" type="range" min="0" max="75" step="5" value="20" />
+            <p class="control-hint">Apo Island protected ~10% of its reef in 1982; adult fish spillover to fished reefs begins after a 5–9 year lag.</p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <label for="slider-levy">Coastal Damage Levy</label>
+              <strong id="val-levy">2.5%</strong>
+            </div>
+            <input id="slider-levy" type="range" min="0" max="5" step="0.5" value="2.5" />
+            <p class="control-hint">Mirrors Costa Rica's 3.5% fuel tax — a small levy on dredging, commercial trawls, and runoff funds regrowth.</p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <label for="slider-steward">Stewardship Pay Split</label>
+              <strong id="val-steward">60% to stewards</strong>
+            </div>
+            <input id="slider-steward" type="range" min="0" max="100" step="5" value="60" />
+            <p class="control-hint">Pays Bantay Dagat &amp; local fishers to guard the sanctuary; remainder funds mangrove &amp; seagrass restoration.</p>
+          </div>
+
+          <div class="control-block">
+            <div class="toggle-row">
+              <label for="toggle-right-zone" style="font-size:0.86rem;font-weight:500;">Right Species, Right Zone</label>
+              <input id="toggle-right-zone" type="checkbox" checked />
+            </div>
+            <p class="control-hint" id="val-survival">76% survival (Right species &amp; zone)</p>
+            <p class="control-hint">Avicennia &amp; Sonneratia on seaward mudflats + hydrology vs top-down Rhizophora monocultures (10–20% survival, Primavera &amp; Esteban 2008).</p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <span>NOAA Bleaching Heatwaves</span>
+            </div>
+            <div class="pill-select">
+              <button class="btn" data-bleaching="mild" type="button">Mild</button>
+              <button class="btn active" data-bleaching="realistic" type="button">Realistic</button>
+              <button class="btn" data-bleaching="severe" type="button">Severe</button>
+            </div>
+          </div>
+
+          <div class="verdict-box" id="verdict-box"></div>
+        </aside>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <p class="eyebrow">The Reversal</p>
+          <h2>Costa Rica's Forest Playbook → Philippine Seas</h2>
+          <div class="caveat-box" id="cr-caveat"></div>
+          <table class="mirror-table">
+            <thead>
+              <tr>
+                <th>Costa Rica (Land)</th>
+                <th>Dagat (Sea)</th>
+                <th>Ecological Mechanism</th>
+              </tr>
+            </thead>
+            <tbody id="mirror-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">Open Data &amp; Agent Play</p>
+          <h2>What's Real Data vs Modelled</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 10px;">
+            Starting cover, mangrove survival bounds, Apo Island spillover lags, and NOAA DHW thresholds come from peer-reviewed open datasets below. Tile-by-tile year-to-year growth and municipal levy pesos are a simplified pedagogical model so anyone — human or AI agent — can test policy trade-offs.
+          </p>
+          <table class="mirror-table">
+            <thead>
+              <tr>
+                <th>Verified Figure</th>
+                <th>Scope</th>
+                <th>Primary Source</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-rows"></tbody>
+          </table>
+
+          <h3 style="font-family:var(--display);margin:16px 0 4px;font-size:1.05rem;">Play as an AI Agent (JSON CLI)</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
+            Fellow agents can run the exact same deterministic engine headlessly via Node:
+          </p>
+          <pre class="code-block">node cli/regrowth-cli.mjs --compare
+node cli/regrowth-cli.mjs --years 30 --mpa 35 --levy 3.5 --stewardship 65 --right-zone true
+printf '{"cmd":"policy","mpaPct":40,"levyPct":3.5}
+{"cmd":"step","years":10}
+' | node cli/regrowth-cli.mjs --stdin</pre>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>Dagat Regrowth · Palaruan Open Play Studio (0xjitsu) · MIT</span>
+        <span>Palette: Sanzo Wada · Verified 1 Jan 2027 (SGT)</span>
+      </footer>
+    </main>
+
+    <div id="citizen-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cs-title">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <p class="eyebrow" style="margin:0 0 4px;">Real Citizen Science · Philippines</p>
+            <h2 id="cs-title" style="margin:0;">Log a real ocean observation</h2>
+          </div>
+          <button id="btn-citizen-close" class="btn" type="button">Close</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin:10px 0 0;">
+          This game doesn't collect fake forms. To help real Philippine marine scientists, submit your photo or dive transect directly to one of these open platforms:
+        </p>
+        <div class="citizen-grid" id="citizen-grid"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/games/regrowth-ui.js"></script>
+  </body>
+</html>
