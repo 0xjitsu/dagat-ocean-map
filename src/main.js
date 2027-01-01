@@ -338,10 +338,11 @@ function setMapData() {
 
 function flyToView() {
   if (!map) return;
+  const duration = reduceMotion ? 0 : 900;
   if (mapState.view === "ph") {
-    map.easeTo({ center: [122.0, 12.4], zoom: 5.15, duration: reduceMotion ? 0 : 900 });
+    map.fitBounds([[116.2, 4.6], [127.2, 19.8]], { padding: 28, duration, maxZoom: 5.4 });
   } else {
-    map.easeTo({ center: [40, 18], zoom: 1.35, duration: reduceMotion ? 0 : 900 });
+    map.fitBounds([[-160, -42], [155, 66]], { padding: 24, duration, maxZoom: 2.2 });
   }
 }
 
@@ -356,6 +357,37 @@ function showMapCard(props) {
     ${props.href ? `<p><a href="${props.href}" target="_blank" rel="noopener noreferrer">Source</a></p>` : ""}
     ${linked ? `<button type="button" class="btn btn-coral" data-open="${linked.id}">Open details</button>` : ""}
   `;
+}
+
+function showMapChoices(items) {
+  const card = $("#map-card");
+  card.hidden = false;
+  card.innerHTML = `
+    <p class="eyebrow">Several places here</p>
+    <h3>Choose a marker</h3>
+    <div class="map-choices">
+      ${items.map((item, i) => `<button type="button" class="btn btn-ghost" data-choice="${i}">${escapeHtml(item.name)}</button>`).join("")}
+    </div>`;
+  card.querySelectorAll("[data-choice]").forEach((btn) => {
+    btn.addEventListener("click", () => showMapCard(items[Number(btn.dataset.choice)]));
+  });
+}
+
+function nearbyMarkers(point) {
+  const hits = map.queryRenderedFeatures(
+    [[point.x - 16, point.y - 16], [point.x + 16, point.y + 16]],
+    { layers: ["partners-pt", "agencies-pt", "dieoff-pt"] }
+  );
+  const seen = new Set();
+  const items = [];
+  for (const hit of hits) {
+    const props = hit.properties;
+    const key = `${props.id}|${props.name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push(props);
+  }
+  return items;
 }
 
 function initMap() {
@@ -399,10 +431,6 @@ function initMap() {
     });
 
     for (const layer of ["partners-pt", "agencies-pt", "dieoff-pt"]) {
-      map.on("click", layer, (e) => {
-        const props = e.features[0].properties;
-        showMapCard(props);
-      });
       map.on("mouseenter", layer, () => {
         map.getCanvas().style.cursor = "pointer";
       });
@@ -410,7 +438,13 @@ function initMap() {
         map.getCanvas().style.cursor = "";
       });
     }
+    map.on("click", (e) => {
+      const items = nearbyMarkers(e.point);
+      if (items.length === 1) showMapCard(items[0]);
+      else if (items.length > 1) showMapChoices(items);
+    });
     setMapData();
+    flyToView();
   });
 
   $("#layer-toggles").innerHTML = [
